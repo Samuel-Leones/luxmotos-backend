@@ -77,7 +77,7 @@ Solo cambia `DATABASE_URL` en `.env`; el código no se modifica.
 | Base | Ejemplo de `DATABASE_URL` |
 |---|---|
 | Neon / PostgreSQL | `postgresql+psycopg2://USUARIO:CLAVE@HOST.neon.tech/NOMBRE_BD?sslmode=require` |
-| MySQL 8 | `mysql+pymysql://root:TU_CLAVE@localhost:3306/luxmotos_movil` (script opcional: `database/schema_mysql.sql`) |
+| MySQL 8 | `mysql+pymysql://root:TU_CLAVE@localhost:3306/luxmotos_movil` |
 | SQLite (pruebas rápidas) | `sqlite:///./luxmotos.db` |
 
 ## Endpoints
@@ -121,7 +121,7 @@ Todos, salvo registro y login, exigen el encabezado `Authorization: Bearer <toke
 ## Estructura (arquitectura por capas)
 
 ```
-luxmotos-movil-backend/
+luxmotos-backend/
 ├── app/
 │   ├── main.py            # Crea la app, registra rutas y carga datos de ejemplo
 │   ├── config/            # settings.py (variables de entorno) y database.py (motor y sesión)
@@ -133,8 +133,7 @@ luxmotos-movil-backend/
 │   ├── exception/         # Excepciones propias y manejadores de errores
 │   └── util/              # Seguridad (JWT, bcrypt), dependencias y datos de ejemplo
 ├── database/
-│   ├── schema.sql         # Tablas para PostgreSQL / Neon
-│   └── schema_mysql.sql   # Alternativa para MySQL
+│   └── schema.sql         # Tablas para PostgreSQL / Neon
 ├── .env.example
 ├── requirements.txt
 └── README.md
